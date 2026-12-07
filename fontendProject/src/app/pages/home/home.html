@@ -1,0 +1,35 @@
+<h1>Home  Component</h1>
+<input type="text" name="search"
+       class="form-control"
+       placeholder="search By Title"
+       [(ngModel)]="searchTitle">
+<h1>{{searchTitle}}</h1>
+<table class="table">
+  <tr>
+    <th>title</th>
+    <th>Date</th>
+    <th>Available Places</th>
+    <th>Participate</th>
+  </tr>
+  <!--@For: directive Angular -->
+  @for (conf of list; track conf.title){
+    @if (conf.title==searchTitle || searchTitle==null){
+  <tr>
+    <!--Data Binding: Interpolation{{}}-->
+    <td>{{conf.title |uppercase}}</td>
+    <td>{{conf.date}}</td>
+    <td>{{conf.nbrMax - conf.nbrReservation}}</td>
+    <!-- data binding : property binding[property]=="variable"-->
+    <!--data binding : event binding(event)="action()"-->
+
+    <td> <button class="btn btn-small btn-success"
+           [disabled]="conf.nbrMax==conf.nbrReservation"
+    (click)="participate(conf)">
+      participate
+    </button>
+    </td>
+  </tr>}
+}
+</table>
+
+
